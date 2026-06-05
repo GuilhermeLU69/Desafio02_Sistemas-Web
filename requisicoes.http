@@ -1,0 +1,63 @@
+### Listar destinos
+GET http://localhost:8080/api/destinos
+
+### Pesquisar destinos por nome ou localizacao
+GET http://localhost:8080/api/destinos?busca=gramado
+
+### Detalhar destino
+GET http://localhost:8080/api/destinos/1
+
+### Cadastrar destino
+POST http://localhost:8080/api/destinos
+Content-Type: application/json
+
+{
+  "nome": "Paris",
+  "localizacao": "Franca",
+  "descricao": "Pacote romantico com hotel e passeios guiados.",
+  "precoPacote": 6500.00,
+  "diasPacote": 6,
+  "vagasDisponiveis": 12
+}
+
+### Atualizar destino por completo
+PUT http://localhost:8080/api/destinos/1
+Content-Type: application/json
+
+{
+  "nome": "Gramado",
+  "localizacao": "Rio Grande do Sul, Brasil",
+  "descricao": "Pacote completo para a serra gaucha com hotel, passeios e cafe da manha.",
+  "precoPacote": 1990.00,
+  "diasPacote": 5,
+  "vagasDisponiveis": 18
+}
+
+### Atualizar destino parcialmente
+PATCH http://localhost:8080/api/destinos/1
+Content-Type: application/json
+
+{
+  "precoPacote": 1850.00,
+  "vagasDisponiveis": 22
+}
+
+### Avaliar destino
+PATCH http://localhost:8080/api/destinos/1/avaliacoes
+Content-Type: application/json
+
+{
+  "nota": 9
+}
+
+### Reservar pacote
+POST http://localhost:8080/api/destinos/1/reservas
+Content-Type: application/json
+
+{
+  "nomeCliente": "Maria Silva",
+  "quantidadePessoas": 2
+}
+
+### Excluir destino
+DELETE http://localhost:8080/api/destinos/1
